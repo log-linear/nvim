@@ -22,6 +22,8 @@ map(
   "n",
   "dd",
   function() if vim.api.nvim_get_current_line():find("^%s*$") then return '"_dd' end return "dd" end, { expr = true }) 
+map("n", "]w", ":setlocal wrap<CR>")
+map("n", "[w", ":setlocal nowrap<CR>")
 
 local modes = { "n", "i", "v", "t" }
 map(modes, "<A-h>", [[<C-\><C-n><C-w>h]])
