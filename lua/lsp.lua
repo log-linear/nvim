@@ -22,7 +22,8 @@ vim.diagnostic.config({ virtual_text = false, })
 
 --========================= Enable language servers ============================
 vim.lsp.enable({
-  "basedpyright",
+  "ty",
+  -- "basedpyright",
   -- "ruff",
   "lua_ls",
   "bashls",
@@ -92,7 +93,7 @@ vim.lsp.config('lua_ls', {
 })
 
 --------------------------------- basedpyright ---------------------------------
-vim.lsp.config("basedpyright", {})
+-- vim.lsp.config("basedpyright", {})
 
 -- ----------------------------- rainbow highlighting -----------------------------
 -- -- Adapted from https://github.com/goldos24/rainbow-variables-nvim
