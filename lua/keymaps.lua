@@ -1,5 +1,5 @@
 --================================= Mappings ===================================
-local map = vim.keymap.set
+local map = require("utils").map
 
 map("n", "<leader>s",  ":%s//g<left><left>",                                                                                              { desc = "Search and replace" })
 map("n", "<leader>S",  ":%s/<C-r><C-w>/",                                                                                                 { desc = "Search and replace word under cursor" })

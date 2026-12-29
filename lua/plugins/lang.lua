@@ -1,46 +1,37 @@
--------------------------- Language-specific plugins ---------------------------
-return {
-  ------------------------------------ R ---------------------------------------
+--======================= Language-specific configuration ======================
 
-  {
-    "R-nvim/R.nvim",
-    ft = { "r", "rmd" },
-    config = function()
-      local opts = {
-        R_args = { "--quiet", "--no-save" },
-        hook = {
-          on_filetype = function()
-            vim.keymap.set("n", "<leader>tr", "<Plug>RStart", {})
-            vim.keymap.set("n", "<leader>ro", "<Plug>ROBToggle", {})
-            vim.keymap.set("n", "<leader>rv", "<Plug>RViewDFa", {})
-          end,
-        },
-        user_maps_only = true,
-        Rout_more_colors = false,
-        esc_term = false,
-        R_app = "radian",
-        R_cmd = "R",
-        csv_app = "terminal:vd",
-      }
-      require("r").setup(opts)
-    end
+local map = require("utils").map
+
+------------------------------------ R ----------------------------------------
+
+require("r").setup({
+  R_args = { "--quiet", "--no-save" },
+  hook = {
+    on_filetype = function()
+      map("n", "<leader>tr", "<Plug>RStart", {})
+      map("n", "<leader>ro", "<Plug>ROBToggle", {})
+      map("n", "<leader>rv", "<Plug>RViewDFa", {})
+    end,
   },
+  user_maps_only = true,
+  Rout_more_colors = false,
+  esc_term = false,
+  R_app = "radian",
+  R_cmd = "R",
+  csv_app = "terminal:vd",
+})
 
-  ---------------------------- Jupyter notebooks -------------------------------
-  {
-    "goerz/jupytext.nvim",
-    version = '0.2.0',
-    opts = {}, -- see Options
-  },
+---------------------------- Jupyter notebooks --------------------------------
+require("jupytext").setup({})
 
- ----------------------------- delimited files --------------------------------
+--------------------------- Delimited files (csv/tsv) -------------------------
+-- Previously loaded on `BufEnter *.[ct]sv`; now configured up front and the view
+-- is still only attached to matching buffers.
+require("csvview").setup()
+vim.api.nvim_create_autocmd("BufEnter", {
+  pattern = { "*.csv", "*.tsv" },
+  callback = function(ev)
+    require("csvview").enable(ev.buf)
+  end,
+})
 
-  {
-    "hat0uma/csvview.nvim",
-    event = "BufEnter *.[ct]sv",
-    config = function()
-      require("csvview").setup()
-      require("csvview").enable()
-    end
-  }
-}

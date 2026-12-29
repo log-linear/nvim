@@ -1,11 +1,14 @@
 --============================= General settings ===============================
-vim.keymap.set('n', '[D', function() vim.diagnostic.enable(false) end, { desc = "LSP: Disable disagnostics" })
-vim.keymap.set('n', ']D', function() vim.diagnostic.enable(true) end, { desc = "LSP: Disable disagnostics" })
-vim.keymap.set('n', '<space>q', vim.diagnostic.setloclist)
-vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, { desc = "LSP: Go to declaration" })
-vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = "LSP: Go to definition" })
-vim.keymap.set('n', 'K', vim.lsp.buf.hover, { desc = "LSP: Hover definition" })
-vim.keymap.set({ 'n', 'i' }, '<C-s>', vim.lsp.buf.signature_help, { desc = "LSP: Signature help" })
+
+local map = require("utils").map
+
+map('n', '[D', function() vim.diagnostic.enable(false) end, { desc = "LSP: Disable disagnostics" })
+map('n', ']D', function() vim.diagnostic.enable(true) end, { desc = "LSP: Disable disagnostics" })
+map('n', '<space>q', vim.diagnostic.setloclist)
+map('n', 'gD', vim.lsp.buf.declaration, { desc = "LSP: Go to declaration" })
+map('n', 'gd', vim.lsp.buf.definition, { desc = "LSP: Go to definition" })
+map('n', 'K', vim.lsp.buf.hover, { desc = "LSP: Hover definition" })
+map({ 'n', 'i' }, '<C-s>', vim.lsp.buf.signature_help, { desc = "LSP: Signature help" })
 
 vim.cmd.amenu([[PopUp.LSP:\ Go\ to\ Definition :lua vim.lsp.buf.definition()<CR>]])
 vim.cmd.amenu([[PopUp.LSP:\ Show\ References :lua require("snacks").picker.lsp_references()<CR>]])
@@ -24,7 +27,7 @@ vim.diagnostic.config({ virtual_text = false, })
 vim.lsp.enable({
   "ty",
   -- "basedpyright",
-  -- "ruff",
+  "ruff",
   "lua_ls",
   "bashls",
   "jsonls",
@@ -154,3 +157,4 @@ vim.lsp.config('lua_ls', {
 --     end
 --   end
 -- })
+

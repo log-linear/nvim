@@ -1,85 +1,30 @@
-vim.g.sandwich_no_default_key_mappings = 1
-local m = require("functions")
+--================================ Editing ====================================
 
-return {
-  --------------------------------- Surround -----------------------------------
-  {
-    "kylechui/nvim-surround",
-    version = "*", -- Use for stability; omit to use `main` branch for the latest features
-    event = "VeryLazy",
-    config = function() require("nvim-surround").setup({}) end
-  },
+local map = require("utils").map
 
-  ------------------------------ Text alignment --------------------------------
-  {
-    "junegunn/vim-easy-align",
-    keys = {
-      { "ga", "<Plug>(EasyAlign)", "n", "vim-easy-align: Align operator" },
-      { "ga", "<Plug>(EasyAlign)", "x", "vim-easy-align: Visual mode alignment"},
-    }
-  },
+------------------------------ Text alignment ----------------------------------
+-- Operator-pending / visual alignment. <Plug> targets resolve when the keys are
+-- typed, so these can be defined before the plugin's own script is sourced.
 
-  ------------------------- Auto-closing text pairs ----------------------------
-  {
-    "windwp/nvim-autopairs",
-    keys = {
-      { "]p", ":lua require('nvim-autopairs').enable()<CR>", "Autopairs: Enable" },
-      { "[p", ":lua require('nvim-autopairs').disable()<CR>", "Autopairs: Disable" },
-    },
-    event = "InsertEnter",
-    config = function() require('nvim-autopairs').setup({}) end
-  },
+map("n", "ga", "<Plug>(EasyAlign)", { desc = "vim-easy-align: Align operator" })
+map("x", "ga", "<Plug>(EasyAlign)", { desc = "vim-easy-align: Visual mode alignment" })
 
-  -------------------------- Auto-closing tag pairs ----------------------------
-  {
-    "windwp/nvim-ts-autotag",
-    event = "InsertEnter",
-    config = function() require('nvim-ts-autotag').setup({}) end
-  },
+------------------------- Auto-closing text pairs ------------------------------
+require("nvim-autopairs").setup({})
+map("n", "]p", ":lua require('nvim-autopairs').enable()<CR>", { desc = "Autopairs: Enable" })
+map("n", "[p", ":lua require('nvim-autopairs').disable()<CR>", { desc = "Autopairs: Disable" })
 
-  -------------------------- Edit files in a buffer ----------------------------
-  {
-    "stevearc/oil.nvim",
-    opts = {},
-    config = function()
-      require('oil').setup()
-    end
-  },
+-------------------------- Auto-closing tag pairs -----------------------------
+require("nvim-ts-autotag").setup({})
 
-  ------------------------------- Performance ----------------------------------
-  {
-    "folke/snacks.nvim",
-    lazy = false,
-    ---@type snacks.Config
-    opts = {
-      quickfile = { enabled = true },
-      bigfile = {
-        enabled = true,
-        setup = function(ctx)
-          vim.api.nvim_create_autocmd({ "LspAttach" }, {
-            buffer = ctx.buf,
-            callback = function(args)
-              vim.schedule(function()
-                vim.lsp.buf_detach_client(ctx.buf, args.data.client_id)
-              end)
-            end,
-          })
-        end
-      },
-    },
-  },
+-------------------------- Edit files in a buffer ----------------------------
+require("oil").setup()
 
-  -------------------------------- Split-join ----------------------------------
-  {
-    "echasnovski/mini.splitjoin",
-    version = false,
-    ---@module mini.nvim
-    config = function ()
-      require("mini.splitjoin").setup{
-        mappings = {
-          toggle = 'gs',
-        }
-      }
-    end,
-  },
-}
+-------------------------------- Split-join ----------------------------------
+require("mini.splitjoin").setup({
+  mappings = { toggle = "gs" },
+})
+
+-- snacks.nvim (quickfile/bigfile, and the `SnacksIndent*` highlight links) is
+-- configured once in ui.lua.
+
